@@ -1,0 +1,37 @@
+Loading pipeline components...:   0%|          | 0/9 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s][A
+Loading weights:  31%|███▏      | 62/197 [00:00<00:00, 615.42it/s][A
+Loading weights:  77%|███████▋  | 152/197 [00:00<00:00, 771.87it/s][ALoading weights: 100%|██████████| 197/197 [00:00<00:00, 875.84it/s]
+Loading pipeline components...:  11%|█         | 1/9 [00:00<00:04,  1.80it/s]Loading pipeline components...:  22%|██▏       | 2/9 [00:00<00:02,  2.83it/s]
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s][A
+Loading weights:  17%|█▋        | 90/517 [00:00<00:00, 606.46it/s][A
+Loading weights:  29%|██▉       | 151/517 [00:00<00:00, 576.16it/s][A
+Loading weights:  40%|████      | 209/517 [00:00<00:00, 563.16it/s][A
+Loading weights:  54%|█████▍    | 280/517 [00:00<00:00, 613.09it/s][A
+Loading weights:  70%|███████   | 362/517 [00:00<00:00, 645.89it/s][A
+Loading weights:  85%|████████▌ | 440/517 [00:00<00:00, 673.02it/s][A
+Loading weights:  98%|█████████▊| 508/517 [00:00<00:00, 565.91it/s][ALoading weights: 100%|██████████| 517/517 [00:00<00:00, 604.16it/s]
+Loading pipeline components...:  33%|███▎      | 3/9 [00:02<00:04,  1.24it/s]Loading pipeline components...:  56%|█████▌    | 5/9 [00:02<00:01,  2.50it/s]Loading pipeline components...:  67%|██████▋   | 6/9 [00:04<00:02,  1.18it/s]Loading pipeline components...:  89%|████████▉ | 8/9 [00:05<00:00,  1.54it/s]
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s][A
+Loading weights:   4%|▎         | 8/219 [00:00<00:02, 75.34it/s][A
+Loading weights:   7%|▋         | 16/219 [00:00<00:03, 56.21it/s][A
+Loading weights:  12%|█▏        | 26/219 [00:00<00:03, 52.82it/s][A
+Loading weights:  16%|█▌        | 34/219 [00:00<00:03, 55.96it/s][A
+Loading weights:  21%|██        | 45/219 [00:00<00:02, 69.25it/s][A
+Loading weights:  24%|██▍       | 53/219 [00:00<00:02, 61.71it/s][A
+Loading weights:  28%|██▊       | 61/219 [00:00<00:02, 63.84it/s][A
+Loading weights:  32%|███▏      | 71/219 [00:01<00:02, 70.03it/s][A
+Loading weights:  38%|███▊      | 84/219 [00:01<00:01, 82.76it/s][A
+Loading weights:  42%|████▏     | 93/219 [00:01<00:01, 74.18it/s][A
+Loading weights:  46%|████▌     | 101/219 [00:01<00:01, 73.62it/s][A
+Loading weights:  50%|████▉     | 109/219 [00:01<00:01, 69.54it/s][A
+Loading weights:  53%|█████▎    | 117/219 [00:01<00:01, 60.74it/s][A
+Loading weights:  57%|█████▋    | 124/219 [00:01<00:01, 52.73it/s][A
+Loading weights:  61%|██████    | 133/219 [00:02<00:01, 58.42it/s][A
+Loading weights:  65%|██████▌   | 143/219 [00:02<00:01, 67.70it/s][A
+Loading weights:  72%|███████▏  | 158/219 [00:02<00:00, 85.75it/s][A
+Loading weights:  77%|███████▋  | 169/219 [00:02<00:00, 88.19it/s][A
+Loading weights:  84%|████████▍ | 184/219 [00:02<00:00, 101.90it/s][A
+Loading weights:  89%|████████▉ | 196/219 [00:02<00:00, 95.65it/s] [A
+Loading weights:  96%|█████████▋| 211/219 [00:02<00:00, 105.25it/s][ALoading weights: 100%|██████████| 219/219 [00:02<00:00, 77.30it/s] 
+Loading pipeline components...: 100%|██████████| 9/9 [00:08<00:00,  1.36s/it]Loading pipeline components...: 100%|██████████| 9/9 [00:08<00:00,  1.04it/s]

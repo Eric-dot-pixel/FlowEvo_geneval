@@ -1,0 +1,23 @@
+Implemented a new gap-aware controller in [optimal.py](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py). The core change is that extra compute is no longer spent by default on “finish root, then backward refine.” Instead, the policy does `scout -> prune/promote by preview gap and uncertainty -> confirm multiple close contenders -> finish only the evidence-supported set -> use backward only when the top anchors remain close/uncertain`. The specific weak-point target is beta `0.25` and `0.50`, where `r0000` matched target NFE but still trailed the beta-matched ODE baseline, so the likely fix is better allocation, not more raw spend.
+
+I inspected the injected baseline/target rows for all betas in the context pack, the recent frontier rows for `r0000`, the `r0000` controller snapshot, the current/template [optimal.py](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py), [baselines.py](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/baselines.py), and the public state/error/env surfaces. Latest compact results from history were: beta `0.00` reward `0.298667` at `10` NFE, `0.25` reward `0.618667` at `20`, `0.50` reward `0.768833` at `36`, `0.75` reward `0.803167` at `48`, `1.00` reward `0.824833` at `64`. Against the beta-matched ODE baseline, `0.25` and `0.50` were below baseline; `0.00`, `0.75`, and `1.00` were above. There is only one prior evaluated proposal in this workflow history, so there were not “last two” real proposal snapshots to compare; the template/current file was just the reset copy of the same seed behavior.
+
+The beta schedule is explicit and monotone in spend. Target NFE is fixed at `10 / 20 / 36 / 48 / 64` for beta bands `0`, `(0,0.375)`, `[0.375,0.625)`, `[0.625,0.875)`, `[0.875,1]`. `root_count` is `1 / 4 / 5 / 5 / 6`, `promote_cap` is `1 / 2 / 3 / 3 / 4`, `finish_cap` is `1 / 1 / 2 / 3 / 3`, `refine_children` is `0 / 0 / 1 / 1 / 2`, `rescue_cap` is `0 / 1 / 1 / 2 / 2`, and `late_refine_cap` is `0 / 0 / 1 / 1 / 2`. Time placement is smooth: `scout_time ~= grid(0.18 + 0.18*beta)`, `confirm_time ~= grid(0.52 + 0.20*beta)`, `backward_time ~= grid(0.78 - 0.18*beta)`. Higher beta therefore means more width, more survivors, more finishing, more willingness to rescue near-tied roots, and more backward refinement. Beta `1.0` stays within `64` because every action is guarded by `_can_afford(...)` against the beta target NFE, and that target is capped at `64`.
+
+Behaviorally new relative to the recent best controller:
+- It adds selective root rescue: at low/mid beta, near-tied non-winning roots can get more forward depth before any backward branch is bought.
+- It moves backward refinement behind an evidence gate: only close score gaps or high uncertainty justify anchor-local children.
+- Residual budget is spent first on progressive confirmation of close active contenders, not automatically on best-anchor local children.
+
+Checks run:
+- `python -m py_compile flow_autotts/controllers/optimal.py`
+- a tiny dummy-`FlowTTSEnv` dry-run across betas `0.0, 0.25, 0.5, 0.75, 1.0`
+
+Dry-run budget use against the injected targets looked like:
+- beta `0.00`: target `10`, observed `10`. No underuse after adjustment; final unit goes to a late confirmation preview.
+- beta `0.25`: target `20`, observed `20`. No underuse; spend is intentionally width-heavy with scout/confirm and no backward.
+- beta `0.50`: target `36`, observed `36`. No underuse; I adjusted residual confirmation so this lane reaches target cleanly.
+- beta `0.75`: target `48`, observed `48`. No underuse; extra budget goes to more confirmations before any late repair.
+- beta `1.00`: target `64`, observed `64`. No underuse; the controller can refine more, but never exceeds `64` because every action checks remaining target and `env.budget_left`.
+
+Expected risks: low beta could still prefer confirmation previews where a tiny local refinement might occasionally help, and high beta now postpones some backward branching until evidence is tighter, which could leave a small amount of diversity on the table if early preview scores are misleading. The intended improvement zone is primarily beta `0.25` and `0.50`; high beta should be protected by keeping more contenders alive longer and only using mixed-noise backward at the top end.

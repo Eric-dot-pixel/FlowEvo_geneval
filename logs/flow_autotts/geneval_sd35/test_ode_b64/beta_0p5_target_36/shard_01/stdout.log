@@ -1,0 +1,7 @@
+{
+  "beta": 0.5,
+  "history_path": "/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/test_ode_b64/beta_0p5_target_36/shard_01/history.json",
+  "num_samples": 553,
+  "summary_path": "/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/test_ode_b64/beta_0p5_target_36/shard_01/summary.json",
+  "total_nfe": 36
+}

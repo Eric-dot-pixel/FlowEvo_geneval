@@ -1,0 +1,24 @@
+Implemented a new controller in [optimal.py](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py). The idea is a beta-scheduled `scout -> duel -> finish -> ambiguity-refine -> residual spend` policy. The new mechanism is an explicit late duel stage plus ambiguity-triggered local repair: instead of mostly single-root progressive spend, mid/high beta now advances several promoted roots to a later comparison point, finishes the top set, and only uses `backward` when the top previews are genuinely close or uncertain. That is aimed directly at the current weak regimes where NFE is already on target but allocation is still losing.
+
+I inspected the injected beta target curve and frontier rows from the context pack, plus the compact summaries and snapshots for `r0000` and `r0001`. Latest rewards/NFE were: `0.0 -> 0.578 @ 10`, `0.25 -> 0.645833 @ 20`, `0.5 -> 0.7695 @ 36`, `0.75 -> 0.807833 @ 48`, `1.0 -> 0.836833 @ 64`. Against the beta-matched ODE baseline, `0.0`, `0.75`, and `1.0` are already above baseline; `0.25` and `0.5` are below. The last two snapshots made a real behavioral change, not cosmetic ones: `r0001` reduced backward use and shifted toward single-root progression, which helped high beta. This proposal keeps that lesson that excess backward is harmful, but adds a nontrivial multi-root duel specifically for `0.25/0.5`.
+
+The exact beta-conditioned schedule is monotone by construction:
+- `beta=0.0`: target `10`, `root_count=1`, `ladder_previews=4`, no refinement.
+- `beta=0.25`: target `20`, `root_count=4`, `promote_cap=2`, `duel_cap=2`, `finish_cap=1`, `reserve_cap=1`, no refinement.
+- `beta=0.5`: target `36`, `root_count=5`, `promote_cap=3`, `duel_cap=3`, `finish_cap=2`, `reserve_cap=2`, `refine_children=1`, `residual_steps=1`.
+- `beta=0.75`: target `48`, `root_count=5`, `promote_cap=3`, `duel_cap=3`, `finish_cap=2`, `reserve_cap=2`, `refine_children=1`, `residual_steps=1`.
+- `beta=1.0`: target `64`, `root_count=6`, `promote_cap=4`, `duel_cap=4`, `finish_cap=3`, `reserve_cap=3`, `refine_children=2`, `residual_steps=2`.
+Higher beta never reduces willingness to spend: width, duel depth, finalist count, reserve count, refinement count, and residual continuation are all nondecreasing. `beta=1` stays under `64` because every costly action is gated by `_can_afford(...)` against `target_nfe=64`, and the controller never calls `latest_active`, so it avoids implicit answer-time rollout overshoot.
+
+Underuse reflection against the injected targets:
+- `beta=0.0`, target `10`: underuse is not expected; the single-root ladder deliberately fills the locked 10 NFE and extra spend would be low-value.
+- `beta=0.25`, target `20`: prior controller was on-target but weakly allocated; I adjusted policy to improve utilization quality, not quantity, by running a two-root late duel before choosing the finisher.
+- `beta=0.5`, target `36`: this is the main repair target. Prior controller was on-target but underinvested in comparative evidence. I added a 3-root duel, 2 final finishers, and one ambiguity-triggered child or reserve continuation.
+- `beta=0.75`, target `48`: already above baseline, so I kept refinement moderate and mainly preserve diversity with 2 finalists plus reserves.
+- `beta=1.0`, target `64`: already strong, so I kept the higher-beta pattern but limited backward to ambiguity cases and bounded children to 2.
+
+Checks run:
+- `python -m py_compile flow_autotts/controllers/optimal.py`
+- A tiny local dry-run on `FlowTTSEnv` with a dummy model/scorer across betas `0.0, 0.25, 0.5, 0.75, 1.0`; realized NFE was exactly `10, 20, 36, 48, 64`.
+
+Main risk is that the extra duel-stage width at `0.25` or `0.5` could overvalue noisy preview ranking if early scores are less predictive than expected. The proposal is mainly meant to improve `beta=0.5` first and `beta=0.25` second, while protecting the already-strong `0.75` and `1.0` regimes by keeping backward selective rather than increasing it blindly.

@@ -1,0 +1,8 @@
+{
+  "beta": 0.0,
+  "history_path": "/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/test_bestof4_ode_b64/beta_0_target_8_single_2/shard_03/history.json",
+  "num_samples": 553,
+  "single_ode_nfe": 2,
+  "summary_path": "/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/test_bestof4_ode_b64/beta_0_target_8_single_2/shard_03/summary.json",
+  "total_nfe": 8
+}

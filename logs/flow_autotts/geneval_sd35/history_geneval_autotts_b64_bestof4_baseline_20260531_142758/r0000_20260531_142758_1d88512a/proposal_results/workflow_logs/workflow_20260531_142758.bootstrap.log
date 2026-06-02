@@ -1,0 +1,12 @@
+[flow_autotts geneval workflow b64] WORKFLOW_BASELINE_SUMMARY=/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/train_bestof4_ode_b64_compact_baseline/aggregate_summary.json
+[flow_autotts geneval workflow b64] WORKFLOW_RESULT_DIR=/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/geneval_autotts_b64_bestof4_baseline_20260531_142758
+[flow_autotts geneval workflow b64] WORKFLOW_HISTORY_DIR=logs/flow_autotts/geneval_sd35/history_geneval_autotts_b64_bestof4_baseline_20260531_142758
+[flow_autotts geneval workflow b64] WORKFLOW_CODEX_LOG_PARENT=/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/codex_logs_geneval_autotts_b64_bestof4_baseline_20260531_142758
+[flow_autotts geneval workflow b64] FLOW_TTS_DATASET=/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/flow_grpo/dataset/geneval
+[flow_autotts geneval workflow b64] FLOW_TTS_SPLIT=train
+[flow_autotts geneval workflow b64] FLOW_TTS_SAMPLE_SIZE=500
+[flow_autotts geneval workflow b64] FLOW_TTS_EVAL_DEVICES=cuda:0 cuda:1 cuda:2 cuda:3
+[flow_autotts geneval workflow b64] FLOW_TTS_SHARD_OUTPUT_DIR=/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/geneval_autotts_b64_bestof4_baseline_20260531_142758/shards
+[flow_autotts geneval workflow b64] WORKFLOW_BOOTSTRAP_LOG=/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/geneval_autotts_b64_bestof4_baseline_20260531_142758/workflow_logs/workflow_20260531_142758.bootstrap.log
+[flow_autotts geneval workflow b64] WORKFLOW_STDOUT_LOG=/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/geneval_autotts_b64_bestof4_baseline_20260531_142758/workflow_logs/workflow_20260531_142758.stdout.log
+[flow_autotts geneval workflow b64] WORKFLOW_STDERR_LOG=/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/geneval_autotts_b64_bestof4_baseline_20260531_142758/workflow_logs/workflow_20260531_142758.stderr.log

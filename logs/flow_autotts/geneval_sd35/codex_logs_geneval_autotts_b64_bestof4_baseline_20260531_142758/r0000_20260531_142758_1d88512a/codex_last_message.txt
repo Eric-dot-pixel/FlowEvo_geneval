@@ -1,0 +1,35 @@
+Implemented a new preview-driven controller in [optimal.py](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py#L10). The policy is a two-stage family: beta-scaled scout previews to rank roots, then adaptive confirmation/refinement that uses score gaps and uncertainty to decide whether remaining compute should go to finishing finalists, anchor-based backward children, or late confirmation previews. The behavior-critical schedule is centralized in [_schedule()](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py#L38) and all spending is gated by explicit target-NFE checks.
+
+I inspected `flow_tts_controller_implementation_spec.md`, the injected context pack, the current [optimal.py](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py), [baselines.py](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/baselines.py), plus the public env/state/error files to verify action semantics. There were no prior rounds, compact history summaries, frontier tables, or snapshot files in this run’s context pack/history directory, so the only concrete comparison rows available were the injected ODE baseline targets: beta `0.0/0.25/0.5/0.75/1.0` with target NFE `10/20/36/48/64` and baseline rewards `0.012/0.673167/0.804667/0.7965/0.811833`.
+
+**Schedule**
+- `beta=0.00`: `root_count=4`, `scout_time=0.2`, `confirm_time=0.5`, `keep_count=1`, `backward_children=0`, target NFE `10`.
+- `beta=0.25`: `root_count=4`, `scout_time=0.2`, `confirm_time=0.5`, `keep_count=2`, `backward_children=0`, target NFE `20`.
+- `beta=0.50`: `root_count=5`, `scout_time=0.3`, `confirm_time=0.6`, `keep_count=2`, `backward_children=1`, `backward_time=0.8`, target NFE `36`.
+- `beta=0.75`: `root_count=5`, `scout_time=0.3`, `confirm_time=0.6`, `keep_count=3`, `backward_children=1`, `backward_time=0.7`, target NFE `48`.
+- `beta=1.00`: `root_count=6`, `scout_time=0.4`, `confirm_time=0.7`, `keep_count=3`, `backward_children=2`, `backward_time=0.6`, target NFE `64`.
+
+Budget use is monotonic because higher beta never reduces width, survivor count, late-preview cap, or refinement willingness; backward refinement turns on at mid beta and becomes deeper/less aggressive at high beta. The controller stays close to the target curve by checking every action against `target_nfe` before spending and by using [_spend_residual_budget()](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py#L294) to fill justified leftover budget with meaningful late actions. `beta=1` cannot exceed `64` because the schedule target is capped at `64` and every extra action is blocked by `_can_afford(...)`; `env.answer(rule="best_preview_score")` adds no hidden NFE.
+
+**What’s New**
+- Relative to the template/current controller, this is a real mechanism change: it no longer just completes roots and spends leftovers on generic late children. It now does early scout ranking, score-gap based survivor selection, mid-depth confirmation, uncertainty-triggered refinement, and residual-budget repair.
+- Relative to the seed baselines, it uses preview feedback before expensive full completion, prunes observed losers, and allocates backward children selectively to promising anchors instead of uniformly.
+
+**Targeted Weakness And Risks**
+- With no prior rounds, the main weakness I targeted was likely low/mid-beta under-allocation or poor allocation versus the beta-matched ODE curve. The controller is explicitly designed to repair that by preserving enough budget after scouting to finish top candidates, while only enabling backward refinement once beta is high enough for it to pay off.
+- Main risk: GenEval preview noise may still make early pruning too sharp at `beta=0.25` or `0.50`, and repeated late confirmations may have diminishing returns at `beta=0.75+`. If this regresses, the first knob to relax is `min_gap_for_prune`, not width.
+
+Checks run:
+- `python -m py_compile flow_autotts/controllers/optimal.py`
+- A tiny `FlowTTSEnv` dry run across beta `0.0, 0.25, 0.5, 0.75, 1.0`
+
+In the toy dry run, realized NFE was exactly `10, 20, 36, 48, 64`, which is the intended target ladder.
+
+Per-beta NFE reflection:
+- `beta=0.00`, target `10`: underuse is not justified here, so I adjusted policy to use four cheap scouts and one kept finalist, landing near the locked 10-NFE regime without backward refinement.
+- `beta=0.25`, target `20`: underuse is not justified; I adjusted toward two finalists and confirmation previews so low beta does more than a single deterministic completion while staying near the baseline compute row.
+- `beta=0.50`, target `36`: underuse is not justified; this is where selective refinement starts, with one local backward child only when score gap is small or uncertainty is high.
+- `beta=0.75`, target `48`: initial draft underused this regime, so I added residual-budget spending on meaningful late actions; expected behavior is three survivors, deeper confirmation, and at least one extra local repair when evidence remains ambiguous.
+- `beta=1.00`, target `64`: initial draft underused this regime too, so I added bounded residual repair to push compute toward 64 with extra confirmed children rather than filler actions. The controller stays under 64 because every action is checked against `target_nfe=64` and `best_preview_score` termination is zero-cost.
+
+The intended improvement regions are `beta=0.25` and `beta=0.50` from better allocation before full completion, plus `beta=0.75` and `beta=1.00` from stronger late confirmation/refinement without overshooting budget.

@@ -1,0 +1,179 @@
+{
+  "betas": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "budget": 64,
+  "evaluated_sample_size": 553,
+  "experiment": "geneval_sd35",
+  "num_shards": 4,
+  "rounds": [
+    {
+      "beta_sweep": [
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "forward": 6.0,
+            "mean_nfe": 10.0,
+            "preview": 4.0,
+            "spawn": 1.0
+          },
+          "behavior_summary": "single-root preview (spawn=1.00, preview=4.00, nfe=10.00)",
+          "beta": 0.0,
+          "nfe": 10,
+          "reward": 0.641500904159132,
+          "reward_per_nfe": 0.0641500904159132
+        },
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "forward": 14.0,
+            "mean_nfe": 20.0,
+            "preview": 6.0,
+            "prune": 1.009,
+            "spawn": 1.0
+          },
+          "behavior_summary": "single-root preview (spawn=1.00, preview=6.00, prune=1.01, nfe=20.00)",
+          "beta": 0.25,
+          "nfe": 20,
+          "reward": 0.7695901145268234,
+          "reward_per_nfe": 0.03847950572634117
+        },
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "forward": 26.0,
+            "mean_nfe": 36.0,
+            "preview": 10.0,
+            "prune": 0.7758,
+            "spawn": 1.0
+          },
+          "behavior_summary": "single-root preview (spawn=1.00, preview=10.00, prune=0.78, nfe=36.00)",
+          "beta": 0.5,
+          "nfe": 36,
+          "reward": 0.8594032549728752,
+          "reward_per_nfe": 0.023872312638135423
+        },
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "backward": 0.8336,
+            "forward": 34.2206,
+            "mean_nfe": 48.0,
+            "preview": 13.7794,
+            "prune": 0.8156,
+            "spawn": 1.0
+          },
+          "behavior_summary": "preview-guided backward refinement (spawn=1.00, preview=13.78, backward=0.83, prune=0.82, nfe=48.00)",
+          "beta": 0.75,
+          "nfe": 48,
+          "reward": 0.8945147679324894,
+          "reward_per_nfe": 0.018635724331926864
+        },
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "backward": 0.3544,
+            "forward": 45.6854,
+            "mean_nfe": 64.0,
+            "preview": 18.3146,
+            "prune": 0.8535,
+            "spawn": 1.0
+          },
+          "behavior_summary": "preview-guided backward refinement (spawn=1.00, preview=18.31, backward=0.35, prune=0.85, nfe=64.00)",
+          "beta": 1.0,
+          "nfe": 64,
+          "reward": 0.9113924050632911,
+          "reward_per_nfe": 0.014240506329113924
+        }
+      ],
+      "controller": "optimal",
+      "controller_name": "OptimalController",
+      "pareto_frontier": [
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "forward": 6.0,
+            "mean_nfe": 10.0,
+            "preview": 4.0,
+            "spawn": 1.0
+          },
+          "behavior_summary": "single-root preview (spawn=1.00, preview=4.00, nfe=10.00)",
+          "beta": 0.0,
+          "nfe": 10,
+          "reward": 0.641500904159132,
+          "reward_per_nfe": 0.0641500904159132
+        },
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "forward": 14.0,
+            "mean_nfe": 20.0,
+            "preview": 6.0,
+            "prune": 1.009,
+            "spawn": 1.0
+          },
+          "behavior_summary": "single-root preview (spawn=1.00, preview=6.00, prune=1.01, nfe=20.00)",
+          "beta": 0.25,
+          "nfe": 20,
+          "reward": 0.7695901145268234,
+          "reward_per_nfe": 0.03847950572634117
+        },
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "forward": 26.0,
+            "mean_nfe": 36.0,
+            "preview": 10.0,
+            "prune": 0.7758,
+            "spawn": 1.0
+          },
+          "behavior_summary": "single-root preview (spawn=1.00, preview=10.00, prune=0.78, nfe=36.00)",
+          "beta": 0.5,
+          "nfe": 36,
+          "reward": 0.8594032549728752,
+          "reward_per_nfe": 0.023872312638135423
+        },
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "backward": 0.8336,
+            "forward": 34.2206,
+            "mean_nfe": 48.0,
+            "preview": 13.7794,
+            "prune": 0.8156,
+            "spawn": 1.0
+          },
+          "behavior_summary": "preview-guided backward refinement (spawn=1.00, preview=13.78, backward=0.83, prune=0.82, nfe=48.00)",
+          "beta": 0.75,
+          "nfe": 48,
+          "reward": 0.8945147679324894,
+          "reward_per_nfe": 0.018635724331926864
+        },
+        {
+          "action_statistics": {
+            "answer": 1.0,
+            "backward": 0.3544,
+            "forward": 45.6854,
+            "mean_nfe": 64.0,
+            "preview": 18.3146,
+            "prune": 0.8535,
+            "spawn": 1.0
+          },
+          "behavior_summary": "preview-guided backward refinement (spawn=1.00, preview=18.31, backward=0.35, prune=0.85, nfe=64.00)",
+          "beta": 1.0,
+          "nfe": 64,
+          "reward": 0.9113924050632911,
+          "reward_per_nfe": 0.014240506329113924
+        }
+      ],
+      "round_id": 0
+    }
+  ],
+  "sample_seed": 42,
+  "sample_size": 2212,
+  "shard_index": 0
+}

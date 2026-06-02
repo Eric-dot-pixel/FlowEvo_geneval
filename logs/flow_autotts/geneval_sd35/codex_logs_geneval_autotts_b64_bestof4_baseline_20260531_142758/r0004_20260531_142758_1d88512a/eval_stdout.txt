@@ -1,0 +1,190 @@
+{
+  "devices": [
+    "cuda:0",
+    "cuda:1",
+    "cuda:2",
+    "cuda:3"
+  ],
+  "output": "/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/geneval_autotts_b64_bestof4_baseline_20260531_142758/history.json",
+  "shard_root": "/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/geneval_autotts_b64_bestof4_baseline_20260531_142758/shards",
+  "summary": {
+    "betas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "budget": 64,
+    "evaluated_sample_size": 500,
+    "experiment": "geneval_sd35",
+    "num_shards": 4,
+    "rounds": [
+      {
+        "beta_sweep": [
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "forward": 6.0,
+              "mean_nfe": 10.0,
+              "preview": 4.0,
+              "spawn": 1.0
+            },
+            "behavior_summary": "single-root preview (spawn=1.00, preview=4.00, nfe=10.00)",
+            "beta": 0.0,
+            "nfe": 10,
+            "reward": 0.5571666666666667,
+            "reward_per_nfe": 0.05571666666666667
+          },
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "forward": 14.0,
+              "mean_nfe": 20.0,
+              "preview": 6.0,
+              "prune": 1.108,
+              "spawn": 1.0
+            },
+            "behavior_summary": "single-root preview (spawn=1.00, preview=6.00, prune=1.11, nfe=20.00)",
+            "beta": 0.25,
+            "nfe": 20,
+            "reward": 0.6841666666666667,
+            "reward_per_nfe": 0.034208333333333334
+          },
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "forward": 26.0,
+              "mean_nfe": 36.0,
+              "preview": 10.0,
+              "prune": 0.794,
+              "spawn": 1.0
+            },
+            "behavior_summary": "single-root preview (spawn=1.00, preview=10.00, prune=0.79, nfe=36.00)",
+            "beta": 0.5,
+            "nfe": 36,
+            "reward": 0.7866666666666666,
+            "reward_per_nfe": 0.02185185185185185
+          },
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "backward": 0.802,
+              "forward": 34.286,
+              "mean_nfe": 48.0,
+              "preview": 13.714,
+              "prune": 0.834,
+              "spawn": 1.0
+            },
+            "behavior_summary": "preview-guided backward refinement (spawn=1.00, preview=13.71, backward=0.80, prune=0.83, nfe=48.00)",
+            "beta": 0.75,
+            "nfe": 48,
+            "reward": 0.8128333333333333,
+            "reward_per_nfe": 0.016934027777777777
+          },
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "backward": 0.46,
+              "forward": 45.536,
+              "mean_nfe": 64.0,
+              "preview": 18.464,
+              "prune": 0.872,
+              "spawn": 1.0
+            },
+            "behavior_summary": "preview-guided backward refinement (spawn=1.00, preview=18.46, backward=0.46, prune=0.87, nfe=64.00)",
+            "beta": 1.0,
+            "nfe": 64,
+            "reward": 0.844,
+            "reward_per_nfe": 0.0131875
+          }
+        ],
+        "controller": "optimal",
+        "controller_name": "OptimalController",
+        "pareto_frontier": [
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "forward": 6.0,
+              "mean_nfe": 10.0,
+              "preview": 4.0,
+              "spawn": 1.0
+            },
+            "behavior_summary": "single-root preview (spawn=1.00, preview=4.00, nfe=10.00)",
+            "beta": 0.0,
+            "nfe": 10,
+            "reward": 0.5571666666666667,
+            "reward_per_nfe": 0.05571666666666667
+          },
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "forward": 14.0,
+              "mean_nfe": 20.0,
+              "preview": 6.0,
+              "prune": 1.108,
+              "spawn": 1.0
+            },
+            "behavior_summary": "single-root preview (spawn=1.00, preview=6.00, prune=1.11, nfe=20.00)",
+            "beta": 0.25,
+            "nfe": 20,
+            "reward": 0.6841666666666667,
+            "reward_per_nfe": 0.034208333333333334
+          },
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "forward": 26.0,
+              "mean_nfe": 36.0,
+              "preview": 10.0,
+              "prune": 0.794,
+              "spawn": 1.0
+            },
+            "behavior_summary": "single-root preview (spawn=1.00, preview=10.00, prune=0.79, nfe=36.00)",
+            "beta": 0.5,
+            "nfe": 36,
+            "reward": 0.7866666666666666,
+            "reward_per_nfe": 0.02185185185185185
+          },
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "backward": 0.802,
+              "forward": 34.286,
+              "mean_nfe": 48.0,
+              "preview": 13.714,
+              "prune": 0.834,
+              "spawn": 1.0
+            },
+            "behavior_summary": "preview-guided backward refinement (spawn=1.00, preview=13.71, backward=0.80, prune=0.83, nfe=48.00)",
+            "beta": 0.75,
+            "nfe": 48,
+            "reward": 0.8128333333333333,
+            "reward_per_nfe": 0.016934027777777777
+          },
+          {
+            "action_statistics": {
+              "answer": 1.0,
+              "backward": 0.46,
+              "forward": 45.536,
+              "mean_nfe": 64.0,
+              "preview": 18.464,
+              "prune": 0.872,
+              "spawn": 1.0
+            },
+            "behavior_summary": "preview-guided backward refinement (spawn=1.00, preview=18.46, backward=0.46, prune=0.87, nfe=64.00)",
+            "beta": 1.0,
+            "nfe": 64,
+            "reward": 0.844,
+            "reward_per_nfe": 0.0131875
+          }
+        ],
+        "round_id": 0
+      }
+    ],
+    "sample_seed": 42,
+    "sample_size": 500,
+    "shard_index": null
+  },
+  "summary_output": "/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/logs/flow_autotts/geneval_sd35/geneval_autotts_b64_bestof4_baseline_20260531_142758/summary.json"
+}

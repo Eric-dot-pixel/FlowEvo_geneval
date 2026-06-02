@@ -1,0 +1,41 @@
+Implemented a new controller in [flow_autotts/controllers/optimal.py](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py) that shifts from the prior “finish then optionally refine” behavior to a beta-scheduled `scout -> confirm -> finish -> selective repair` policy. The two new mechanisms are: adaptive challenger allocation from preview score gaps/uncertainty, and residual-budget use on unfinished close challengers or one-step local probes instead of repeated same-state previews.
+
+I inspected the injected baseline/target table and recent compact history from the context pack, especially the latest frontier rows for `r0001` and `r0000`, plus the rejected `r0002` lesson. Latest matched-NFE rewards from the pack were:
+- `beta=0.00`: reward `0.578`, mean NFE `10`, above baseline `0.012`
+- `beta=0.25`: reward `0.645833`, mean NFE `20`, below baseline `0.673167`
+- `beta=0.50`: reward `0.769500`, mean NFE `36`, below baseline `0.804667`
+- `beta=0.75`: reward `0.807833`, mean NFE `48`, above baseline `0.796500`
+- `beta=1.00`: reward `0.836833`, mean NFE `64`, above baseline `0.811833`
+
+The weakest regimes were `beta=0.25` and `0.50`, and both were already on target NFE, so I treated them as allocation problems rather than underuse problems. The last two snapshots were behaviorally close: `r0002` mainly reallocated preview/backward and was rejected; `r0001` reduced backward at mid/high beta and improved. I preserved that negative lesson by keeping backward sparse and ambiguity-triggered.
+
+The beta schedule is explicit in [`_schedule`](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py#L47). Target NFE is monotonic `10/20/36/48/64` via [`_target_nfe_for_beta`](/inspire/hdd/global_user/gongjingjing-25039/sywang/jkcai/FlowEvo_new/flow_autotts/controllers/optimal.py#L142). Budget willingness also rises monotonically through more roots, more confirm rounds, larger finish/reserve caps, and more allowed repair:
+- `beta=0.00`: `root_count=1`, `ladder_previews=4`, no backward repair
+- `beta=0.25`: `root_count=4`, `confirm_rounds=1`, `finish_cap=1`, `reserve_cap=2`
+- `beta=0.50`: `root_count=5`, `confirm_rounds=2`, `finish_cap=2`, `reserve_cap=2`, `refine_children=1`
+- `beta=0.75`: `root_count=5`, `confirm_rounds=2`, `finish_cap=2`, `reserve_cap=2`, `refine_children=1`
+- `beta=1.00`: `root_count=6`, `confirm_rounds=3`, `finish_cap=3`, `reserve_cap=3`, `refine_children=2`
+
+Behaviorally new relative to the recent best:
+- Mid-beta no longer commits as quickly to a single finisher. It scouts multiple roots, confirms only close/uncertain contenders, then keeps a reserve set for late completion if the score gap stays small.
+- Residual budget is redirected away from duplicate previews on unchanged states. The new residual path first advances close reserves, then may finish the best reserve, then allows at most one late local repair or one 1-NFE probe from a promising anchor.
+
+Target-NFE reflection:
+- `beta=0.00`, target `10`: underuse was not justified; I adjusted the single-root ladder to reliably spend the locked 10 with four staggered previews.
+- `beta=0.25`, target `20`: no underuse expected; policy is intentionally near `4` scouts at early time, then one confirm/final finish path.
+- `beta=0.50`, target `36`: earlier policy risked stranding 1 NFE; I added the leftover 1-NFE probe for `beta>=0.5` to improve utilization when a stronger action does not fit.
+- `beta=0.75`, target `48`: current use looks justified and already strong; retained selective repair and reserve handling without broad extra backward branching.
+- `beta=1.00`, target `64`: current use looks justified and already strong; schedule increases width/confirm depth but every action is gated by `_can_afford`, so it stays at or below `64` and never relies on `answer(rule="latest_active")`, which could implicitly spend more.
+
+Expected closeness to injected targets:
+- `beta=0.00 -> 10`: fixed ladder plus progressive steps.
+- `beta=0.25 -> 20`: `4` roots with scout previews and one confirm/finalist path.
+- `beta=0.50 -> 36`: `5` roots, two confirm rounds, two finishers, plus at most one bounded repair/probe.
+- `beta=0.75 -> 48`: same structure with more late evidence and one local refinement when ambiguity persists.
+- `beta=1.00 -> 64`: widest/most confirmed regime; all actions are pre-budgeted by `_can_afford`, so it cannot exceed `64`.
+
+Checks run:
+- `python -m py_compile flow_autotts/controllers/optimal.py`
+- a toy `FlowTTSEnv` dry run across betas `0.0, 0.25, 0.5, 0.75, 1.0`
+
+The toy dry run hit `10 / 20 / 36 / 48 / 64` NFE exactly, which is the intended compute shape, but it is still only a contract check. Main risk is that the extra reserve/confirm pressure at `beta=0.25` or `0.50` could still be worse than a simpler single-root policy if early preview ranking is too noisy; that is the specific trade I targeted because those are the two budget regions still trailing the beta-matched ODE baseline.
